@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 , maximum-scale=5.0">
+    <title>VRINÉA | Tradition, Redefined.</title>
+    <link rel="icon" type="image/svg+xml" href="assets/vrinea-favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'vrinea-cream': '#F9F5F0',
+                        'vrinea-charcoal': '#1A1A1A',
+                        'vrinea-emerald': '#103025',
+                        'vrinea-gold': '#D4AF37',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    spacing: {
+                        '128': '32rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-sans {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .hover-underline-animation {
+            display: inline-block;
+            position: relative;
+        }
+
+        .hover-underline-animation::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: #D4AF37;
+            transform-origin: bottom right;
+            transition: transform 0.4s ease-out;
+        }
+
+        .hover-underline-animation:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* Mobile Menu Styles */
+        #mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+        .menu-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .menu-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Hero Slideshow */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+        .hero-slide.zoom {
+            animation: kenBurns 12s ease-out forwards;
+        }
+        @keyframes kenBurns {
+            0% { transform: scale(1.0); }
+            100% { transform: scale(1.15); }
+        }
+
+        /* Audio Animation */
+        .audio-playing .relative {
+            animation: pulse-soft 2s infinite;
+        }
+        @keyframes pulse-soft {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /*------------------------------------------------------------------------*/
+    </style>
+</head>
+
+<body
+    class="bg-vrinea-cream text-vrinea-charcoal antialiased overflow-x-hidden selection:bg-vrinea-emerald selection:text-vrinea-cream">
+
+     <!-- Mobile Menu Overlay -->
+    <div id="menu-overlay" class="menu-overlay fixed inset-0 bg-vrinea-charcoal/50 backdrop-blur-sm z-40"></div>
+
+    <!-- Mobile Menu -->
+    <nav id="mobile-menu" class="fixed top-0 left-0 h-full w-[280px] bg-vrinea-emerald z-50 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-12">
+                <span class="text-2xl font-serif text-vrinea-cream">Menu</span>
+                <button id="close-menu" class="text-vrinea-cream hover:text-vrinea-gold transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="space-y-6">
+                <a href="index.html" class="block text-vrinea-cream font-sans text-sm uppercase tracking-widest py-3 border-b border-vrinea-cream/10 hover:text-vrinea-gold transition-colors">Home</a>
+                <a href="herbal.html" class="block text-vrinea-cream font-sans text-sm uppercase tracking-widest py-3 border-b border-vrinea-cream/10 hover:text-vrinea-gold transition-colors">Herbal</a>
+                <a href="dance.html" class="block text-vrinea-cream font-sans text-sm uppercase tracking-widest py-3 border-b border-vrinea-cream/10 hover:text-vrinea-gold transition-colors">Dance</a>
+                <a href="ornaments.html" class="block text-vrinea-cream font-sans text-sm uppercase tracking-widest py-3 border-b border-vrinea-cream/10 hover:text-vrinea-gold transition-colors">Ornaments</a>
+                <a href="candles.html" class="block text-vrinea-cream font-sans text-sm uppercase tracking-widest py-3 border-b border-vrinea-cream/10 hover:text-vrinea-gold transition-colors">Candles</a>
+            </div>
+
+            <!-- Mobile Audio Control -->
+            <div class="mt-12 pt-6 border-t border-vrinea-cream/10">
+                <button id="mobile-audio-control" class="flex items-center justify-between w-full text-vrinea-cream hover:text-vrinea-gold transition-colors">
+                    <span class="font-sans text-xs uppercase tracking-widest">Background Music</span>
+                    <div class="flex items-center gap-2">
+                        <span id="mobile-audio-text" class="text-xs">Off</span>
+                        <svg id="audio-icon-off-menuItem" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                        </svg>
+
+                        <svg id="audio-icon-on-menuItem" class="w-5 h-5 hidden" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        </svg>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Global Header -->
+   <header class="fixed w-full top-0 z-30 transition-all duration-500 bg-vrinea-cream/90 backdrop-blur-md border-b border-vrinea-emerald/10">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-20 md:h-24 flex justify-between items-center md:grid md:grid-cols-[1fr_auto_1fr] md:gap-8">
+
+             <!-- Mobile Menu Button -->
+            <button id="menu-toggle" class="md:hidden text-vrinea-emerald hover:text-vrinea-gold transition-colors touch-manipulation p-2 -ml-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+
+
+            <!-- Navigation Left (Desktop) -->
+            <nav class="hidden md:flex space-x-8 lg:space-x-12 justify-end">
+                <a href="herbal.html" class="font-sans text-xs uppercase tracking-[0.2em] hover-underline-animation text-vrinea-emerald">Herbal</a>
+                <a href="dance.html" class="font-sans text-xs uppercase tracking-[0.2em] hover-underline-animation text-vrinea-emerald">Dance</a>
+            </nav>
+
+            <!-- Logo -->
+            <a href="index.html" 
+            class="text-2xl sm:text-3xl lg:text-4xl font-serif font-medium tracking-wider text-vrinea-emerald z-10 whitespace-nowrap justify-self-center">
+                VRINÉA
+            </a>
+
+            <!-- Right Group (Desktop) -->
+            <div class="hidden md:flex items-center w-full justify-between">
+                <nav class="flex space-x-8 lg:space-x-12">
+                    <a href="ornaments.html" class="font-sans text-xs uppercase tracking-[0.2em] hover-underline-animation text-vrinea-emerald">Ornaments</a>
+                    <a href="candles.html" class="font-sans text-xs uppercase tracking-[0.2em] hover-underline-animation text-vrinea-emerald">Candles</a>
+                </nav>
+
+                <!-- Audio Controller -->
+                <button id="audio-control"
+                    class="z-50 text-vrinea-emerald hover:text-vrinea-gold transition-colors focus:outline-none group flex items-center gap-2"
+                    aria-label="Toggle Music">
+                    <span
+                        class="hidden md:block font-sans text-[10px] tracking-widest uppercase opacity-60 group-hover:opacity-100 transition-opacity w-20 text-right"
+                        id="audio-text">Sound Off</span>
+                    <div
+                        class="relative w-6 h-6 flex items-center justify-center border border-vrinea-emerald/20 rounded-full p-1 group-hover:border-vrinea-gold/50 transition-colors">
+                        <!-- Icon -->
+                        <svg id="audio-icon-off" class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
+                                clip-rule="evenodd" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                        </svg>
+                        <svg id="audio-icon-on" class="w-3 h-3 hidden" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        </svg>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Mobile Audio Button -->
+            <button id="mobile-audio-btn" class="md:hidden text-vrinea-emerald hover:text-vrinea-gold transition-colors p-2 -mr-2">
+                <svg id="audio-icon-off-menu" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="mobile-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                </svg>
+                <svg id="audio-icon-on-menu" class="w-5 h-5 hidden" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+            </button>
+
+            <style>
+                /* Pulse animation for playing state */
+                .audio-playing .relative {
+                    animation: pulse-soft 2s infinite;
+                }
+
+                @keyframes pulse-soft {
+                    0% {
+                        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+                    }
+
+                    70% {
+                        box-shadow: 0 0 0 6px rgba(212, 175, 55, 0);
+                    }
+
+                    100% {
+                        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+                    }
+                }
+            </style>
+        </div>
+    </header>
+
+    <main>
+        <!-- Editorial Hero Section -->
+        <section class="relative h-screen w-full overflow-hidden">
+            <!-- Slideshow Container -->
+            <div id="hero-slideshow" class="absolute inset-0">
+                <!-- Slides injected via JS or hardcoded for smoother load -->
+                <!-- Initial slide gets 'active' (visible) and 'zoom' (animating) -->
+                <div class="hero-slide active zoom" style="background-image: url('assets/images/hero/hero1.jpg');">
+                </div>
+                <div class="hero-slide" style="background-image: url('assets/images/hero/hero2.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('assets/images/hero/hero3.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('assets/images/hero/hero4.jpg');"></div>
+            </div>
+
+            <style>
+                @keyframes kenBurns {
+                    0% {
+                        transform: scale(1.0);
+                    }
+
+                    100% {
+                        transform: scale(1.15);
+                    }
+                }
+
+                .hero-slide {
+                    position: absolute;
+                    inset: 0;
+                    background-size: cover;
+                    background-position: center;
+                    opacity: 0;
+                    transition: opacity 2000ms ease-in-out;
+                    z-index: 0;
+                    transform: scale(1.0);
+                    /* Reset state */
+                }
+
+                /* Visibility States */
+                .hero-slide.active {
+                    opacity: 1;
+                    z-index: 10;
+                }
+
+                .hero-slide.previous {
+                    opacity: 1;
+                    z-index: 5;
+                }
+
+                /* Animation State - Decoupled from visibility to persist during crossfades */
+                .hero-slide.zoom {
+                    animation: kenBurns 18s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+                }
+            </style>
+            <div class="absolute inset-0 bg-vrinea-emerald/10 mix-blend-multiply"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-vrinea-cream/10 via-transparent to-vrinea-cream/20">
+            </div>
+
+            <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+                <span
+                    class="font-sans text-vrinea-cream text-xs md:text-sm tracking-[0.3em] uppercase mb-6 opacity-0 animate-[fadeIn_1s_ease-out_0.5s_forwards]">Est.
+                    2024</span>
+                <h1
+                    class="font-serif text-6xl md:text-8xl lg:text-9xl text-vrinea-cream opacity-0 animate-[fadeIn_1s_ease-out_1s_forwards]">
+                    Ethereal<br><span class="italic font-light">Essence</span>
+                </h1>
+                <p
+                    class="mt-8 font-sans text-vrinea-cream text-sm md:text-base tracking-widest font-light max-w-lg mx-auto opacity-0 animate-[fadeIn_1s_ease-out_1.5s_forwards]">
+                    DISCOVER THE ART OF SLOW LIVING
+                </p>
+                <div class="mt-12 opacity-0 animate-[fadeIn_1s_ease-out_2s_forwards]">
+                    <a href="#collection"
+                        class="group relative inline-flex items-center justify-center px-8 py-3 overflow-hidden font-sans font-light tracking-widest text-vrinea-cream border border-vrinea-cream/30 transition-all duration-300 hover:bg-vrinea-cream hover:text-vrinea-emerald hover:border-vrinea-cream">
+                        <span class="mr-2">EXPLORE</span>
+                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+                <svg class="w-6 h-6 text-vrinea-cream" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                        d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Statement Section -->
+        <section class="py-32 px-6 bg-vrinea-cream">
+            <div class="max-w-4xl mx-auto text-center">
+                <svg class="w-8 h-8 mx-auto text-vrinea-gold mb-8 opacity-60" fill="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L9 9l-7 3 7 3 3 7 3-7 7-3-7-3-3-7z" />
+                </svg> <!-- Star/Sparkle -->
+                <h2 class="font-serif text-3xl md:text-5xl text-vrinea-emerald leading-tight mb-8">
+                    "Curated for the refined soul, VRINÉA blends ancient tradition with modern grace."
+                </h2>
+                <div class="w-24 h-[1px] bg-vrinea-gold/30 mx-auto"></div>
+            </div>
+        </section>
+
+        <!-- Asymmetrical Magazine Grid -->
+        <section id="collection" class="pb-32 px-6 md:px-12 bg-vrinea-cream">
+            <div class="max-w-[1600px] mx-auto">
+
+                <!-- Category 1: Herbal (Large Left) -->
+                <div class="flex flex-col md:flex-row items-center gap-12 md:gap-24 mb-32 group">
+                    <div class="w-full md:w-7/12 relative aspect-[4/5] overflow-hidden">
+                        <img src="assets/images/category/herbal.jpg" alt="Botanical Luxury"
+                            class="w-full h-full object-cover transition-transform duration-[1.5s] ease-in-out group-hover:scale-105 saturate-[0.8] group-hover:saturate-100">
+                        <div class="absolute inset-0 border-[1px] border-vrinea-cream/20 m-4"></div>
+                        <div class="absolute bottom-8 left-8 bg-vrinea-cream/90 backdrop-blur-sm px-6 py-4">
+                            <span class="font-serif italic text-vrinea-emerald text-xl">01.</span>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-5/12 md:mt-24 text-center md:text-left">
+                        <h3 class="font-sans text-xs tracking-[0.3em] uppercase text-vrinea-gold mb-4">NATURE</h3>
+                        <h2 class="font-serif text-5xl text-vrinea-emerald mb-6">Botanical<br><span
+                                class="italic font-light">Alchemy</span></h2>
+                        <p class="font-sans text-vrinea-charcoal/70 font-light leading-relaxed mb-8 max-w-md">
+                            Experience the purity of nature distilled into its finest essence. Our herbal collection
+                            bridges ancient wisdom with modern purity.
+                        </p>
+                        <a href="herbal.html"
+                            class="inline-block border-b border-vrinea-emerald pb-1 font-sans text-sm tracking-widest text-vrinea-emerald hover:text-vrinea-gold hover:border-vrinea-gold transition-colors">DISCOVER
+                            HERBAL</a>
+                    </div>
+                </div>
+
+                <!-- Category 2: Dance (Large Right) -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-24 mb-32 group">
+                    <div class="w-full md:w-7/12 relative aspect-video overflow-hidden">
+                        <img src="assets/images/category/dance.jpg" alt="Classical Grace"
+                            class="w-full h-full object-cover transition-transform duration-[1.5s] ease-in-out group-hover:scale-105 saturate-[0.8] group-hover:saturate-100">
+                    </div>
+                    <div class="w-full md:w-5/12 text-center md:text-right">
+                        <h3 class="font-sans text-xs tracking-[0.3em] uppercase text-vrinea-gold mb-4">MOVEMENT</h3>
+                        <h2 class="font-serif text-5xl text-vrinea-emerald mb-6">Poetry in<br><span
+                                class="italic font-light">Motion</span></h2>
+                        <p class="font-sans text-vrinea-charcoal/70 font-light leading-relaxed mb-8 max-w-md ml-auto">
+                            The rhythm of the soul expressed through timeless movement. Explore the grace and discipline
+                            of Indian classical dance.
+                        </p>
+                        <a href="dance.html"
+                            class="inline-block border-b border-vrinea-emerald pb-1 font-sans text-sm tracking-widest text-vrinea-emerald hover:text-vrinea-gold hover:border-vrinea-gold transition-colors">EXPLORE
+                            DANCE</a>
+                    </div>
+                </div>
+
+                <!-- Shared Row: Ornaments & Candles -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
+                    <!-- Ornaments -->
+                    <div class="group relative">
+                        <div class="aspect-square overflow-hidden mb-8">
+                            <img src="assets/images/category/ornaments.jpg" alt="Ornaments"
+                                class="w-full h-full object-cover transition-transform duration-[1.5s] ease-in-out group-hover:scale-105 saturate-[0.8] group-hover:saturate-100">
+                        </div>
+                        <div class="text-center">
+                            <h3 class="font-sans text-xs tracking-[0.3em] uppercase text-vrinea-gold mb-2">ADORNMENT
+                            </h3>
+                            <h2 class="font-serif text-4xl text-vrinea-emerald mb-4">Heirloom<br><span
+                                    class="italic">Jewelry</span></h2>
+                            <a href="ornaments.html"
+                                class="inline-block font-sans text-xs tracking-widest text-vrinea-charcoal/60 hover:text-vrinea-emerald transition-colors">VIEW
+                                COLLECTION</a>
+                        </div>
+                    </div>
+
+                    <!-- Candles -->
+                    <div class="group relative md:mt-24">
+                        <div class="aspect-square overflow-hidden mb-8">
+                            <img src="assets/images/category/candles.jpg" alt="Atmosphere"
+                                class="w-full h-full object-cover transition-transform duration-[1.5s] ease-in-out group-hover:scale-105 saturate-[0.8] group-hover:saturate-100">
+                        </div>
+                        <div class="text-center">
+                            <h3 class="font-sans text-xs tracking-[0.3em] uppercase text-vrinea-gold mb-2">ATMOSPHERE
+                            </h3>
+                            <h2 class="font-serif text-4xl text-vrinea-emerald mb-4">Luminous<br><span
+                                    class="italic">Glow</span></h2>
+                            <a href="candles.html"
+                                class="inline-block font-sans text-xs tracking-widest text-vrinea-charcoal/60 hover:text-vrinea-emerald transition-colors">SHOP
+                                CANDLES</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Newsletter / Minimal Footer Top -->
+        <section class="py-24 bg-vrinea-emerald text-vrinea-cream">
+            <div class="max-w-xl mx-auto text-center px-6">
+                <p class="font-serif italic text-2xl mb-8">"Beauty in simplicity."</p>
+                <div class="w-full flex border-b border-vrinea-cream/30 pb-2">
+                    <input type="email" placeholder="Join our inner circle for exclusives"
+                        class="w-full bg-transparent border-none outline-none font-sans font-light placeholder-vrinea-cream/40 text-sm">
+                    <button
+                        class="font-sans text-xs tracking-widest uppercase hover:text-vrinea-gold transition-colors">Subscribe</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Premium Footer Transition -->
+    <div class="bg-vrinea-emerald pt-12 pb-1">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="border-t border-vrinea-gold/20"></div>
+        </div>
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="bg-vrinea-emerald text-vrinea-cream pt-12 pb-8">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <!-- Main Footer Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+                <!-- Brand Column -->
+                <div class="md:col-span-4">
+                    <a href="index.html" class="text-3xl font-serif text-vrinea-cream block mb-6">VRINÉA</a>
+                    <p class="font-sans text-sm font-light text-vrinea-cream/70 leading-relaxed mb-8 max-w-xs">
+                        Curating the finest in herbal wellness, classical dance, refined ornaments, and artisanal candles.
+                    </p>
+                    <div class="flex gap-5">
+                        <a href="#" class="text-vrinea-cream/50 hover:text-vrinea-gold transition-colors" aria-label="Facebook">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-vrinea-cream/50 hover:text-vrinea-gold transition-colors" aria-label="Instagram">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-vrinea-cream/50 hover:text-vrinea-gold transition-colors" aria-label="WhatsApp">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Column -->
+                <div class="md:col-span-2">
+                    <h4 class="font-serif text-lg text-vrinea-cream mb-6">Explore</h4>
+                    <ul class="space-y-3 font-sans text-xs font-light tracking-widest text-vrinea-cream/60">
+                        <li><a href="index.html" class="hover:text-vrinea-gold transition-colors">HOME</a></li>
+                        <li><a href="herbal.html" class="hover:text-vrinea-gold transition-colors">HERBAL</a></li>
+                        <li><a href="dance.html" class="hover:text-vrinea-gold transition-colors">DANCE</a></li>
+                        <li><a href="ornaments.html" class="hover:text-vrinea-gold transition-colors">ORNAMENTS</a></li>
+                        <li><a href="candles.html" class="hover:text-vrinea-gold transition-colors">CANDLES</a></li>
+                    </ul>
+                </div>
+
+                <!-- Information Column -->
+                <div class="md:col-span-3">
+                    <h4 class="font-serif text-lg text-vrinea-cream mb-6">Information</h4>
+                    <ul class="space-y-3 font-sans text-xs font-light tracking-widest text-vrinea-cream/60">
+                        <li><a href="#" class="hover:text-vrinea-gold transition-colors">ABOUT US</a></li>
+                        <li><a href="#" class="hover:text-vrinea-gold transition-colors">SUSTAINABILITY</a></li>
+                        <li><a href="#" class="hover:text-vrinea-gold transition-colors">SHIPPING & RETURNS</a></li>
+                        <li><a href="#" class="hover:text-vrinea-gold transition-colors">PRIVACY POLICY</a></li>
+                        <li><a href="#" class="hover:text-vrinea-gold transition-colors">TERMS & CONDITIONS</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="md:col-span-3">
+                    <h4 class="font-serif text-lg text-vrinea-cream mb-6">Get in Touch</h4>
+                    <div class="space-y-4 font-sans text-xs font-light tracking-wide text-vrinea-cream/70">
+                        <p>
+                            <span class="block text-vrinea-cream/40 uppercase text-[10px] tracking-widest mb-1">Phone</span>
+                            <a href="tel:+917559032995" class="hover:text-vrinea-gold transition-colors">+91 75590 32995</a>
+                        </p>
+                        <p>
+                            <span class="block text-vrinea-cream/40 uppercase text-[10px] tracking-widest mb-1">Email</span>
+                            <a href="/cdn-cgi/l/email-protection#fe969b929291be888c97909b9fd09d9193" class="hover:text-vrinea-gold transition-colors"><span class="__cf_email__" data-cfemail="abc3cec7c7c4ebddd9c2c5ceca85c8c4c6">[email&#160;protected]</span></a>
+                        </p>
+                        <p>
+                            <span class="block text-vrinea-cream/40 uppercase text-[10px] tracking-widest mb-1 mt-6">Registered Office</span>
+                            27 Crossways, South Croydon<br>
+                            London, CR2 8JP, UK
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-vrinea-cream/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="font-sans text-[10px] tracking-widest text-vrinea-cream/30 uppercase">
+                    © 2026 VRINÉA. All rights reserved.
+                </p>
+                <p class="font-sans text-[10px] tracking-widest text-vrinea-cream/30 uppercase italic">
+                    Designed with Quiet Luxury
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script>
+         // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const body = document.body;
+
+        function openMenu() {
+            mobileMenu.classList.add('active');
+            menuOverlay.classList.add('active');
+            body.style.overflow = 'hidden';
+        }
+
+        function closeMenuFunc() {
+            mobileMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            body.style.overflow = '';
+        }
+
+        menuToggle.addEventListener('click', openMenu);
+        closeMenu.addEventListener('click', closeMenuFunc);
+        menuOverlay.addEventListener('click', closeMenuFunc);
+
+        // Close menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMenuFunc);
+        });
+
+
+
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentIdx = 0;
+        const transitionDuration = 2000;
+
+        setInterval(() => {
+            const prevIdx = currentIdx; // Capture current index locally
+            const nextIdx = (prevIdx + 1) % slides.length;
+
+            // "Current" becomes "Previous" (stays visible underneath)
+            slides[prevIdx].classList.remove('active');
+            slides[prevIdx].classList.add('previous');
+
+            // "Next" becomes "Active" (fades in on top)
+            slides[nextIdx].classList.add('active');
+            // Start animation on new slide from 0%
+            slides[nextIdx].classList.add('zoom');
+
+            // Cleanup "Previous" after fade is done
+            setTimeout(() => {
+                slides[prevIdx].classList.remove('previous');
+                // Stop animation on old slide (resets to default scale 1.0)
+                slides[prevIdx].classList.remove('zoom');
+            }, transitionDuration);
+
+            currentIdx = nextIdx;
+        }, 6000);
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-0');
+                header.classList.remove('bg-vrinea-cream/80');
+                header.classList.add('bg-vrinea-cream/95', 'shadow-sm');
+            } else {
+                header.classList.remove('py-0');
+                header.classList.add('bg-vrinea-cream/80');
+                header.classList.remove('bg-vrinea-cream/95', 'shadow-sm');
+            }
+        });
+    </script>
+
+    <!-- Global Audio Player -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="assets/audio/soft.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('bg-music');
+           const btn = document.getElementById('audio-control');
+            const mobileBtn = document.getElementById('mobile-audio-btn');
+            const mobileMenuBtn = document.getElementById('mobile-audio-control');
+
+            const iconOff = document.getElementById('audio-icon-off');
+            const iconOn = document.getElementById('audio-icon-on');
+
+            const iconOnMenu = document.getElementById('audio-icon-on-menu');
+            const iconOffMenu = document.getElementById('audio-icon-off-menu');
+
+            const iconOnMenuItem = document.getElementById('audio-icon-on-menuItem');
+            const iconOffMenuItem = document.getElementById('audio-icon-off-menuItem');
+
+            const text = document.getElementById('audio-text');
+
+            const mobileIconPath = document.getElementById('mobile-icon-path');
+            const mobileText = document.getElementById('mobile-audio-text');
+
+            // 1. Recover State
+            const savedState = localStorage.getItem('vrinea_audio_pref');
+            // Default to true (attempt autoplay) if never visited, otherwise respect user choice
+            const isPlaying = savedState === null ? true : savedState === 'true';
+            const savedTime = parseFloat(localStorage.getItem('vrinea_music_time')) || 0;
+
+            audio.currentTime = savedTime;
+
+            // 2. UI Updater
+            const updateUI = (playing) => {
+                if (playing) {
+                    iconOff.classList.add('hidden');
+                    iconOn.classList.remove('hidden');
+
+                    iconOffMenu.classList.add('hidden');
+                    iconOnMenu.classList.remove('hidden');
+
+                    iconOnMenuItem.classList.remove('hidden');
+                    iconOffMenuItem.classList.add('hidden');
+
+                    btn.classList.add('audio-playing');
+                    btn.classList.add('text-vrinea-gold');
+                    text.textContent = 'Sound On';
+                    mobileText.textContent = 'ON';
+                } else {
+                    iconOn.classList.add('hidden');
+                    iconOnMenu.classList.add('hidden');
+
+                    iconOff.classList.remove('hidden');
+                    iconOffMenu.classList.remove('hidden');
+
+                    iconOnMenuItem.classList.add('hidden');
+                    iconOffMenuItem.classList.remove('hidden');
+
+                    btn.classList.remove('audio-playing');
+                    btn.classList.remove('text-vrinea-gold');
+                    text.textContent = 'Sound Off';
+                    mobileText.textContent = 'OFF';
+                }
+            };
+
+            // 3. Init Playback
+            if (isPlaying) {
+                // Optimistically show as playing
+                updateUI(true);
+
+                // Try to auto-play
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log("Autoplay blocked. Waiting for interaction.");
+                        // Keep UI as "Sound On" (Optimistic), but wait for interaction
+
+                        // Fallback: Play on first interaction
+                        const resumeAudio = () => {
+                            audio.play().then(() => {
+                                // Ensure consistent state
+                                localStorage.setItem('vrinea_audio_pref', 'true');
+                            }).catch(e => console.log("Interaction play failed", e));
+
+                            document.removeEventListener('click', resumeAudio);
+                            document.removeEventListener('keydown', resumeAudio);
+                        };
+
+                        document.addEventListener('click', resumeAudio);
+                        document.addEventListener('keydown', resumeAudio);
+                    });
+                }
+            } else {
+                updateUI(false);
+            }
+
+            // 4. Toggle Interaction
+            btn.addEventListener('click', () => {
+                if (audio.paused) {
+                    audio.play();
+                    localStorage.setItem('vrinea_audio_pref', 'true');
+                    updateUI(true);
+                } else {
+                    audio.pause();
+                    localStorage.setItem('vrinea_audio_pref', 'false');
+                    updateUI(false);
+                }
+            });
+
+            //4.1 Mobile Menu Button Sync
+            mobileBtn.addEventListener('click', () => {
+                if (audio.paused) {
+                    audio.play();
+                    localStorage.setItem('vrinea_audio_pref', 'true');
+                    updateUI(true);
+                } else {
+                    audio.pause();
+                    localStorage.setItem('vrinea_audio_pref', 'false');
+                    updateUI(false);
+                }
+            });
+
+            //4.2 Mobile Menu item Button Sync
+            mobileMenuBtn.addEventListener('click', () => {
+                if (audio.paused) {
+                    audio.play();
+                    localStorage.setItem('vrinea_audio_pref', 'true');
+                    updateUI(true);
+                } else {
+                    audio.pause();
+                    localStorage.setItem('vrinea_audio_pref', 'false');
+                    updateUI(false);
+                }
+            });
+
+            // 5. Persistence on Unload
+            window.addEventListener('beforeunload', () => {
+                localStorage.setItem('vrinea_music_time', audio.currentTime);
+            });
+        });
+    </script>
+        <style>
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
